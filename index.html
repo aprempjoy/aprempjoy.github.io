@@ -330,27 +330,34 @@ const edges=(pts,w,op)=>pts.map((p,k)=>{const q=pts[(k+1)%6];return `<line x1="$
  g+=`<path d="M16 76 H116" stroke="var(--v)" stroke-width="2.4" stroke-dasharray="4 4"/><circle cx="56" cy="76" r="6.5" fill="var(--v)"/>`;
  document.getElementById("ko").innerHTML=g}
 
-/* hero lattice */
-const s=document.getElementById("lat");let V=[],cols=0,rows=0,a=26;
-const key=(i,j)=>i+","+j;
+/* hero lattice: visons random-walk; two visons meeting on a plaquette fuse and vanish (Z2).
+   Starts dense after a "quench", decays by pair annihilation, then restarts with a fresh random configuration. */
+const s=document.getElementById("lat");let V=new Set(),cols=0,rows=0,a=26,low=0,busy=false;
 const nb=(i,j)=>{const o=j&1;return [[i-1,j],[i+1,j],[i-1+o,j-1],[i+o,j-1],[i-1+o,j+1],[i+o,j+1]].filter(([x,y])=>x>=0&&y>=0&&x<cols&&y<rows)};
+const cell=(i,j)=>document.getElementById(`p${i}_${j}`);
+const on=(k,v)=>{const [i,j]=k.split(",");const c=cell(i,j);if(c)c.setAttribute("fill-opacity",v?".82":"0")};
+const seedV=()=>{V=new Set();let n=Math.round(cols*rows*.3);n-=n%2;
+  while(V.size<n)V.add(Math.floor(Math.random()*cols)+","+Math.floor(Math.random()*rows));
+  for(const k of V)on(k,1);low=0;busy=false};
 const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  a=W<520?20:26;const dx=R3*a,dy=1.5*a;cols=Math.ceil(W/dx)+2;rows=Math.ceil(H/dy)+2;
-  if(!V.length||V.some(([i,j])=>i>=cols||j>=rows)){V=[];let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-    const n=Math.max(5,Math.round(cols*rows/40));while(V.length<n){const v=[1+Math.floor(rnd()*(cols-2)),1+Math.floor(rnd()*(rows-2))];if(!V.some(w=>w[0]===v[0]&&w[1]===v[1]))V.push(v)}}
-  let g="",pl="";const set=new Set(V.map(v=>key(...v)));
+  a=W<520?20:26;const dx=R3*a,dy=1.5*a;const c0=cols,r0=rows;cols=Math.ceil(W/dx)+2;rows=Math.ceil(H/dy)+2;
+  let g="",pl="";
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const cx=(i-.5+(j&1)*.5)*dx,cy=(j-.5)*dy;const pts=hexPts(cx,cy,a);
-    pl+=`<polygon id="p${i}_${j}" points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="var(--v)" fill-opacity="${set.has(key(i,j))?.82:0}" style="transition:fill-opacity .9s ease"/>`;
+    pl+=`<polygon id="p${i}_${j}" points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="var(--v)" fill-opacity="0" style="transition:fill-opacity .35s ease"/>`;
     g+=edges(pts,1.4,.55)}
-  s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.innerHTML=`<g>${pl}</g><g>${g}</g>`};
+  s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.innerHTML=`<g>${pl}</g><g>${g}</g>`;
+  if(c0!==cols||r0!==rows||!V.size)seedV();else for(const k of V)on(k,1)};
 const ro=new ResizeObserver(draw);ro.observe(s);
+const restart=()=>{busy=true;for(const k of V)on(k,0);V.clear();setTimeout(seedV,700)};
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(!still){let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  setInterval(()=>{if(!V.length)return;const k=Math.floor(rnd()*V.length),[i,j]=V[k];
-    const opts=nb(i,j).filter(([x,y])=>!V.some(w=>w[0]===x&&w[1]===y));if(!opts.length)return;
-    const [x,y]=opts[Math.floor(rnd()*opts.length)];
-    const from=document.getElementById(`p${i}_${j}`),to=document.getElementById(`p${x}_${y}`);
-    if(from&&to){from.setAttribute("fill-opacity","0");to.setAttribute("fill-opacity",".82");V[k]=[x,y]}},700)}
+if(!still)setInterval(()=>{if(busy||!cols)return;
+  if(!V.size){restart();return}
+  if(V.size<=2){if(++low>50){restart();return}}else low=0;
+  const hops=Math.max(2,Math.ceil(V.size*.08));
+  for(let h=0;h<hops&&V.size;h++){const arr=[...V],k=arr[Math.floor(Math.random()*arr.length)],[i,j]=k.split(",").map(Number);
+    const opts=nb(i,j);const [x,y]=opts[Math.floor(Math.random()*opts.length)],t=x+","+y;
+    V.delete(k);on(k,0);
+    if(V.has(t)){V.delete(t);on(t,0)}else{V.add(t);on(t,1)}}},80);
 }
 </script>
 </body>
