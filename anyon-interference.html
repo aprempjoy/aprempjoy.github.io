@@ -3,25 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can anyon interference protect a quantum memory?</title>
+<title>Can anyon interference protect a quantum memory? | Aprem P. Joy</title>
 <meta name="description" content="How static anyons can protect a surface code from coherent errors, seen from the spin liquid side.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  .post { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; color: #1f2328; font: 1.0625rem/1.7 Georgia, "Times New Roman", serif; }
-  body { margin: 0; background: #fff; }
-  .post h1, .post h2 { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.25; text-wrap: balance; }
-  .post h1 { font-size: 2rem; margin: 0 0 1.5rem; }
-  .post h2 { font-size: 1.35rem; margin: 2.5rem 0 .75rem; }
-  .post math { font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", math; }
-  .post p { margin: 0 0 1.1rem; }
-  .post a { color: #0b5cad; }
-  .post .equation { margin: 1.4rem 0; overflow-x: auto; overflow-y: hidden; padding: .25rem 0; font-size: 1.08em; }
-  .post figure { margin: 2rem 0; }
-  .post figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
-  .post figcaption { margin-top: .6rem; font: .9rem/1.5 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #59636e; }
-  @media (min-width: 64rem) { .post figure.wide { margin-inline: -8rem; } }
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1318);--ink:light-dark(#14181c,#e7ebee);--mute:light-dark(#56606a,#9aa5af);--rule:light-dark(#e3e7ea,#252c33);--panel:light-dark(#f3f6f8,#161c22);--v:light-dark(#c8106f,#ff5aa8);--bx:light-dark(#2e6f8e,#6fb3d4);--by:light-dark(#8a5a9e,#c49ad6);--bz:light-dark(#c2462e,#f08a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit;text-decoration-color:color-mix(in srgb,var(--v) 55%,transparent);text-underline-offset:3px}
+a:hover{color:var(--v)}
+a:focus-visible{outline:2px solid var(--v);outline-offset:3px;border-radius:2px}
+nav .wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav .me{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:19px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}
+nav .links a:hover{color:var(--ink)}
+.post{max-width:44rem;margin:0 auto;padding:clamp(32px,5vw,64px) 16px 72px}
+.post h1{font-size:clamp(34px,5vw,48px);line-height:1.1;margin:0 0 28px}
+.post h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:48px 0 12px}
+.post p{margin:0 0 18px}
+.post math{font-family:"STIX Two Math","Latin Modern Math","Cambria Math",math}
+.equation{margin:22px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:1.08em}
+figure{margin:36px 0}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:clamp(8px,1.5vw,18px)}
+figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--mute)}
+figcaption strong{color:var(--ink)}
+@media(min-width:64rem){figure.wide{margin-inline:-8rem}}
 </style>
 </head>
 <body>
+<nav><div class="wrap">
+  <a class="me" href="index.html">Aprem P. Joy</a>
+  <div class="links"><a href="index.html#research">Research</a><a href="index.html#publications">Publications</a><a href="index.html#exploration">Exploration</a><a href="index.html#outreach">Outreach</a><a href="index.html#bio">Bio</a><a href="index.html#contact">Contact</a></div>
+</div></nav>
 <article class="post">
 <h1>Can anyon interference protect a quantum memory?</h1>
 

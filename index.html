@@ -41,7 +41,7 @@ nav .links a:hover{color:var(--ink)}
 </style>
 <nav><div class="wrap">
   <a class="me" href="#top">Aprem P. Joy</a>
-  <div class="links"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#outreach">Outreach</a><a href="#bio">Bio</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#exploration">Exploration</a><a href="#outreach">Outreach</a><a href="#bio">Bio</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <style>
@@ -297,6 +297,40 @@ document.querySelectorAll(".watch[data-video]").forEach(function(b){
         <h3>Schrödinger’s Catwalk: what do animal colonies and quantum materials have in common?</h3>
         <p>A pub talk on anyons and topological quantum computing: why some quantum particles spread like interacting animal colonies rather than milk in coffee, and why that matters for future quantum computers.</p>
         <a class="go" href="https://pintofscience.de/event/quantum-matter-aging-and-disease-suburban-plants/">Event page</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+#exploration .out{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+.ex{position:relative;transition:border-color .2s}
+.ex:hover{border-color:var(--v)}
+.ex a.go::after{content:"";position:absolute;inset:0}
+.ex:focus-within{border-color:var(--v)}
+</style>
+<section class="band sec" id="exploration"><div class="wrap">
+  <h2>Exploration</h2>
+  <p class="intro">Toy projects outside my published work.</p>
+  <div class="out">
+    <article class="o ex">
+      <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="150" fill="color-mix(in srgb,var(--bx) 14%,var(--bg))"/>
+        <g fill="none" stroke="var(--mute)" stroke-opacity=".35" stroke-width="1.2"><path d="M0 25H400M0 75H400M0 125H400M50 0V150M100 0V150M150 0V150M200 0V150M250 0V150M300 0V150M350 0V150"/></g>
+        <rect x="150" y="25" width="100" height="100" fill="var(--v)" fill-opacity=".14"/>
+        <path d="M100 75 L150 25 H250 L300 75" fill="none" stroke="var(--bx)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M100 75 L150 125 H250 L300 75" fill="none" stroke="var(--bz)" stroke-width="4" stroke-linejoin="round"/>
+        <g font-family="Source Serif 4,Georgia,serif" font-weight="700" font-size="19" font-style="italic" text-anchor="middle">
+          <circle cx="100" cy="75" r="15" fill="var(--ink)"/><text x="100" y="81" fill="var(--bg)">e</text>
+          <circle cx="300" cy="75" r="15" fill="var(--ink)"/><text x="300" y="81" fill="var(--bg)">e</text>
+          <circle cx="200" cy="75" r="15" fill="var(--v)"/><text x="200" y="81" fill="var(--bg)">m</text>
+        </g>
+      </svg>
+      <div>
+        <p class="k">Toy project · Quantum error correction · Dec 2026</p>
+        <h3>Can anyon interference protect a quantum memory?</h3>
+        <p>Visons in an antiferromagnetic Kitaev model barely hop, because two paths cancel. The same kind of cancellation can protect a surface code from coherent errors.</p>
+        <a class="go" href="anyon-interference.html">Open the project</a>
       </div>
     </article>
   </div>
